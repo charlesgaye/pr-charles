@@ -4,7 +4,7 @@ from string import Template
 def rectangle(n,m):
     s = Template("\n $draw $color ($node) node $arg;")
     t = Template("\n $draw ($node) node[below] {$arg};")
-    fichier = open(f"rectangle {n}x{m}.txt","x")
+    fichier = open(f"rectangle {n}x{m}.tEX","x")
     for j in range(m):
         for i in range(n):
             if (i,j) in [(0,0),(0,m-1),(n-1,0),(n-1,m-1)]:
