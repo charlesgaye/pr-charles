@@ -1,7 +1,14 @@
 import os.path
 from string import Template
+import argparse
 
-def rectangle(n,m,file = None, ligne = None):
+parser = argparse.ArgumentParser(description='Create a triangle')
+parser.add_argument('height', metavar='n', type=int, 
+                    help='an integer for the height')
+parser.add_argument('width', metavar='n', type=int, 
+                    help='an integer for the width')
+
+def rectangle(n,m):
 
     s = Template("\n $draw $color ($node) node $arg;")
     t = Template("\n $draw ($node) node[below] {$arg};")
@@ -25,25 +32,15 @@ def rectangle(n,m,file = None, ligne = None):
             body += t.substitute(draw = r'\draw', color = col, node=f'{2*i},{2*j}', arg=argp)
     body += "\\end{tikzpicture}\n"
 
-    if file == None:
-        file = f"rectangle {n}x{m}.tex"
-        if os.path.exists(file):
-            os.remove(file)
-        fichier = open(f"rectangle {n}x{m}.tex","x")
-        start = "\\documentclass[12pt,a4paper,french]{article}\n\\usepackage[utf8]{inputenc}\n" + "\\usepackage{tikz}\n" + "\\begin{document}\n\\begin{align*}\n"
-        end = "\\end{align*}\n\\end{document}"
-        fichier.write(start + body + end)
-
-    else :
-        fichier = open(file,"r")
-        lines = fichier.readlines()
-        fichier.close
-        if ligne == None:
-            ligne = len(lines)-1
-        lines.insert(ligne,body)
-        fichier.writelines(lines)
+    file = f"rectangle{n}x{m}.tex"
+    if os.path.exists(file):
+        os.remove(file)
+    fichier = open(file,"x")
+    fichier.write(body)
 
     fichier.close()
 
 
-rectangle(4,4)
+if __name__ == "__main__":
+    args = parser.parse_args()
+    rectangle(args.height,args.width)
