@@ -21,7 +21,7 @@ Cette dernière piste — demander au solveur de compléter ou valider une règl
 | `GmapAdjacencyNaive.py` | Représentation par matrice d'adjacence naïve |
 | `GmapAdjacencyTC.py` | Représentation par matrice d'adjacence avec fermeture transitive |
 | `GmapAlphaFuncNaive.py` | Représentation par fonctions alpha naïve — **meilleure représentation identifiée** |
-| `GmapAlphaFuncReverseNaive.py` | Représentation par fonctions alpha inversées naïve |
+| `GmapAlphaFuncReverseNaive.py` | Représentation par fonctions alpha avec "méthodes inversées" mais naïve |
 | `GmapAlphaFuncTC.py` | Représentation par fonctions alpha avec fermeture transitive |
 | `Gmap.py` | Implémentation principale du problème, construite sur `GmapAlphaFuncNaive` |
 | `z3-method-comparison.py` | Benchmark de comparaison des représentations (temps d'exécution) |
