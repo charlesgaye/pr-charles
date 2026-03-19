@@ -1,21 +1,61 @@
 # PR Charles
 
-Ce dossier est le regroupement d'un ensemble de fichiers python qui utilisent la bibliothèque de z3 (solveur SMT) pour répondre à un problème de contraintes, issu de la vérification de règles sur des Gmaps.
+Ce dépôt regroupe un ensemble de fichiers Python utilisant la bibliothèque Z3 (solveur SMT) pour répondre à des problèmes de contraintes issus de la vérification et de la construction de règles de transformation sur des G-Maps (cartes généralisées).
 
-## Objectifs
+## Problème scientifique
 
-Etant donné une règle r définie par L,K et R est-il possible de recontruire des Gmaps G et H, telles que H = r(G). En particulier, on voudrait savoir s'il est possible d'obtenir des objets non dégénérés à partir de ces Gmaps. Mais aussi, s'il en existe, on voudrait pouvoir présenter des Gmaps associées à des objets dégénérés.
+Étant donnée une règle de transformation `r` définie par ses membres `L`, `K` et `R`, le système cherche à reconstruire des G-Maps `G` et `H` telles que `H = r(G)`.
 
-## Avancés
+Les questions principales adressées sont :
 
-A ce stade, un certains nombres de représentation du problème sous contraintes ont été définies. Chacune de ces représentations est donnée par une classe, créée dans un fichier dont le nom identifie la méthode utilisée. Le fichier z3-method-comparison.py permet de tester ces différentes méthodes, et de pouvoir comparer leurs temps d'exécution. 
+- Existe-t-il des G-Maps `G` et `H` satisfaisant la règle, et peut-on en exhiber des exemples concrets ?
+- Parmi ces G-Maps, lesquelles correspondent à des objets non dégénérés, et lesquelles à des objets dégénérés ?
+- Étant donné un membre partiel d'une règle, existe-t-il un contexte dans lequel cette règle est applicable ? Le solveur peut alors compléter automatiquement la règle pour la rendre licite.
 
-La meilleure méthode mise en place est construite sur le modèle défini par GmapAlphaFuncNaive.py, cette méthode a été développé pour répondre à notre problème principal dans le fichier Gmap.py. Celui-ci défini entièrement les objets nécessaires au problème, et la résolution de celui-ci est effectué par la classe Main. Le paramétrage du problème et son exécution sont entièrement intégré au fichier z3-proof-of-concept.py.
+Cette dernière piste — demander au solveur de compléter ou valider une règle partielle — n'est pas encore pleinement implémentée mais constitue une ouverture naturelle du projet, rendue facilement réalisable par l'architecture mise en place.
+
+## Architecture
+
+| Fichier | Rôle |
+|---|---|
+| `GmapAdjacencyNaive.py` | Représentation par matrice d'adjacence naïve |
+| `GmapAdjacencyTC.py` | Représentation par matrice d'adjacence avec fermeture transitive |
+| `GmapAlphaFuncNaive.py` | Représentation par fonctions alpha naïve — **meilleure représentation identifiée** |
+| `GmapAlphaFuncReverseNaive.py` | Représentation par fonctions alpha inversées naïve |
+| `GmapAlphaFuncTC.py` | Représentation par fonctions alpha avec fermeture transitive |
+| `Gmap.py` | Implémentation principale du problème, construite sur `GmapAlphaFuncNaive` |
+| `z3-method-comparison.py` | Benchmark de comparaison des représentations (temps d'exécution) |
+| `z3-proof-of-concept.py` | Proof of concept : paramétrage et exécution du problème principal |
 
 ## Utilisation
 
-Un fichier main est donné, celui-ci dispose de l'ensemble des classes. Toutes les classes ont le même nom GmapMatrix, permettant une utilisation facile pour faire des comparaisons de performances. De p^lus, le fichier main possède un exemple d'appel des fonctions check et extract_model présentent dans chaque classe. Ces focntions permettent respictevement la vérification d'un problème donné et le renvoi d'une instance correcte pour le problème. Enfin, il est possible de visualiser les Gmaps à l'aide de grahwiz, qui nécessite une installation.
+Toutes les classes de représentation partagent le même nom `GMapMatrix`, ce qui permet de les substituer facilement pour comparer leurs performances.
 
-## Installation de graphwiz
+Chaque classe expose deux méthodes principales :
 
-Se référer à cette page : https://pypi.org/project/graphviz/
+- `check()` — vérifie la satisfiabilité du problème de contraintes encodé.
+- `extract_model()` — retourne une instance concrète (matrice d'adjacence) si le problème est satisfiable.
+
+Le fichier `z3-method-comparison.py` illustre leur utilisation et mesure les temps d'exécution pour chaque représentation.
+
+Le fichier `z3-proof-of-concept.py` contient un exemple complet : construction du problème via `Gmap.Main`, résolution, et visualisation des G-Maps résultantes avec Graphviz.
+
+## Installation
+
+### Dépendances Python
+
+```bash
+pip install z3-solver numpy graphviz
+```
+
+### Graphviz (binaires système)
+
+Le package Python `graphviz` requiert également l'installation des binaires Graphviz sur le système :
+
+- **Linux** : `sudo apt install graphviz`
+- **macOS** : `brew install graphviz`
+- **Windows** : télécharger l'installateur sur [graphviz.org](https://graphviz.org/download/)
+
+Pour vérifier l'installation : `dot -V`
+
+Documentation complète : https://pypi.org/project/graphviz/
