@@ -1,6 +1,6 @@
 # PR Charles
 
-Ce dossier est le regroupement d'un ensemble de fichiers python qui utilisent la bibliothèque de z3 (solveur SMT) pour répondre à un problème de contraintes, issu de la vérification de règles sur des Gmaps
+Ce dossier est le regroupement d'un ensemble de fichiers python qui utilisent la bibliothèque de z3 (solveur SMT) pour répondre à un problème de contraintes, issu de la vérification de règles sur des Gmaps.
 
 ## Objectifs
 
@@ -8,7 +8,9 @@ Etant donné une règle r définie par L,K et R est-il possible de recontruire d
 
 ## Avancés
 
-A ce stade, un certains nombres de représentation du problème sous contraintes ont été définies. Chacune de ces représentations est donnée par une classe, créée dans un fichier dont le nom identifie la méthode utilisée.
+A ce stade, un certains nombres de représentation du problème sous contraintes ont été définies. Chacune de ces représentations est donnée par une classe, créée dans un fichier dont le nom identifie la méthode utilisée. Le fichier z3-method-comparison.py permet de tester ces différentes méthodes, et de pouvoir comparer leurs temps d'exécution. 
+
+La meilleure méthode mise en place est construite sur le modèle défini par GmapAlphaFuncNaive.py, cette méthode a été développé pour répondre à notre problème principal dans le fichier Gmap.py. Celui-ci défini entièrement les objets nécessaires au problème, et la résolution de celui-ci est effectué par la classe Main. Le paramétrage du problème et son exécution sont entièrement intégré au fichier z3-proof-of-concept.py.
 
 ## Utilisation
 
